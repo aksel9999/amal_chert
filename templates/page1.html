@@ -1,0 +1,677 @@
+{% extends "base.html" %}
+
+{% block title %}Flappy Emile - Простая игра{% endblock %}
+
+{% block content %}
+    <h1>🕊️ Flappy Emile 🕊️</h1>
+    <p>Самая простая версия! Тапай по экрану чтобы играть!</p>
+    
+    <div class="simple-game-section">
+        <div class="simple-game-info">
+            <div class="simple-score">Счёт: <span id="simpleScore">0</span></div>
+            <div class="simple-best">Рекорд: <span id="simpleBest">0</span></div>
+            <button id="simpleReset" class="simple-reset-btn">🔄</button>
+        </div>
+        
+        <div class="simple-game-wrapper">
+            <canvas id="simpleCanvas"></canvas>
+            <div id="simpleMessage" class="simple-message">
+                <h3>🎮 FLAPPY EMILE</h3>
+                <p>Тапай по экрану!</p>
+                <p>Лети через трубы!</p>
+                <button id="simpleStart" class="simple-start-btn">ИГРАТЬ</button>
+            </div>
+        </div>
+        
+        <div class="simple-tap-hint">
+            <p>👇 Тапай здесь! 👇</p>
+            <div class="tap-area" id="tapArea">
+                <div class="tap-animation">⬆️</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="simple-controls">
+        <h3>🎯 Проще некуда:</h3>
+        <div class="control-item">1. Нажимай на экран</div>
+        <div class="control-item">2. Эмиль летит вверх</div>
+        <div class="control-item">3. Пролетай через трубы</div>
+        <div class="control-item">4. Каждая труба = +1 очко</div>
+    </div>
+    
+    <div class="simple-tips">
+        <h3>💡 Советы:</h3>
+        <p>• Не нажимай слишком часто</p>
+        <p>• Держи Эмиля в середине</p>
+        <p>• Не спеши, лети плавно</p>
+        <p>• Первые 5 труб - самые лёгкие</p>
+    </div>
+    
+    <p class="creator-text">By shad0w для амаля 🎯</p>
+
+    <style>
+        /* Очень простые стили */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #98FB98);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .simple-game-section {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .simple-game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0f8ff;
+            border-radius: 10px;
+        }
+        
+        .simple-score, .simple-best {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .simple-reset-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        
+        .simple-game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin-bottom: 20px;
+        }
+        
+        #simpleCanvas {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+            border-radius: 10px;
+            display: block;
+            border: 3px solid #2a6eb6;
+        }
+        
+        .simple-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid #ff6b6b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 300px;
+        }
+        
+        .simple-message h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+        
+        .simple-message p {
+            color: #333;
+            margin: 5px 0;
+        }
+        
+        .simple-start-btn {
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        .simple-tap-hint {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .tap-area {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(to right, #43e97b, #38f9d7);
+            margin: 10px auto;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            border: 3px solid #2ecc71;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tap-area:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tap-animation {
+            font-size: 2.5em;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .simple-controls {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .simple-controls h3 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .control-item {
+            background: #f0f8ff;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 10px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .simple-tips {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .simple-tips h3 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .simple-tips p {
+            text-align: left;
+            color: #666;
+            margin: 8px 0;
+            padding-left: 10px;
+        }
+        
+        .creator-text {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 30px;
+            padding: 10px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .simple-game-wrapper {
+                height: 350px;
+            }
+            
+            .simple-message {
+                padding: 20px;
+            }
+            
+            .simple-message h3 {
+                font-size: 1.5em;
+            }
+            
+            .tap-area {
+                width: 180px;
+                height: 90px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .simple-game-wrapper {
+                height: 300px;
+            }
+            
+            .simple-start-btn {
+                padding: 12px 30px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+
+    <script>
+        // УПРОЩЕННАЯ ВЕРСИЯ FLAPPY EMILE
+        
+        // Настройки игры
+        const canvas = document.getElementById('simpleCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('simpleScore');
+        const bestElement = document.getElementById('simpleBest');
+        const startButton = document.getElementById('simpleStart');
+        const resetButton = document.getElementById('simpleReset');
+        const messageDiv = document.getElementById('simpleMessage');
+        const tapArea = document.getElementById('tapArea');
+        
+        // Устанавливаем размеры canvas
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Переменные игры
+        let gameRunning = false;
+        let score = 0;
+        let bestScore = localStorage.getItem('simpleFlappyBest') || 0;
+        bestElement.textContent = bestScore;
+        
+        // Эмиль
+        const emile = {
+            x: canvas.width * 0.2,
+            y: canvas.height / 2,
+            size: 40,
+            velocity: 0,
+            gravity: 0.25, // ОЧЕНЬ слабая гравитация
+            jumpPower: -7, // ОЧЕНЬ слабый прыжок
+            color: '#ff3366'
+        };
+        
+        // Трубы
+        let pipes = [];
+        const pipeWidth = 70;
+        let pipeGap = 180; // БОЛЬШОЙ промежуток
+        let pipeSpeed = 1.5; // ОЧЕНЬ медленно
+        let pipeInterval = 2200; // Трубы появляются редко
+        
+        // Загружаем изображение Эмиля
+        let emilImage = new Image();
+        emilImage.src = "{{ url_for('static', filename='ley.jpg') }}";
+        
+        // Функция прыжка (очень простая)
+        function jump() {
+            if (gameRunning) {
+                emile.velocity = emile.jumpPower;
+            }
+        }
+        
+        // Создаем трубу
+        function createPipe() {
+            const minHeight = 80;
+            const maxHeight = canvas.height - pipeGap - minHeight;
+            const topHeight = minHeight + Math.random() * maxHeight;
+            
+            pipes.push({
+                x: canvas.width,
+                topHeight: topHeight,
+                bottomY: topHeight + pipeGap,
+                passed: false,
+                color: '#2ecc71'
+            });
+        }
+        
+        // Обновляем игру
+        function update() {
+            if (!gameRunning) return;
+            
+            // 1. Обновляем Эмиля
+            emile.velocity += emile.gravity;
+            emile.y += emile.velocity;
+            
+            // Не даем Эмилю улететь за экран
+            if (emile.y < 0) {
+                emile.y = 0;
+                emile.velocity = 0;
+            }
+            if (emile.y + emile.size > canvas.height) {
+                emile.y = canvas.height - emile.size;
+                emile.velocity = 0;
+            }
+            
+            // 2. Обновляем трубы
+            for (let i = pipes.length - 1; i >= 0; i--) {
+                const pipe = pipes[i];
+                
+                // Двигаем трубу
+                pipe.x -= pipeSpeed;
+                
+                // Проверяем столкновение (ОЧЕНЬ простая проверка)
+                if (
+                    emile.x + emile.size > pipe.x && 
+                    emile.x < pipe.x + pipeWidth &&
+                    (emile.y < pipe.topHeight || emile.y + emile.size > pipe.bottomY)
+                ) {
+                    gameOver();
+                    return;
+                }
+                
+                // Проверяем, пролетели ли через трубу
+                if (!pipe.passed && pipe.x + pipeWidth < emile.x) {
+                    pipe.passed = true;
+                    score++;
+                    scoreElement.textContent = score;
+                    
+                    // Обновляем рекорд
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestElement.textContent = bestScore;
+                        localStorage.setItem('simpleFlappyBest', bestScore);
+                    }
+                }
+                
+                // Удаляем трубы, которые ушли за экран
+                if (pipe.x < -pipeWidth) {
+                    pipes.splice(i, 1);
+                }
+            }
+            
+            // Создаем новые трубы
+            if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - pipeInterval) {
+                createPipe();
+            }
+        }
+        
+        // Рисуем игру
+        function draw() {
+            // 1. Очищаем canvas
+            ctx.fillStyle = '#4facfe';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 2. Рисуем землю
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
+            ctx.fillStyle = '#7CFC00';
+            ctx.fillRect(0, canvas.height - 40, canvas.width, 10);
+            
+            // 3. Рисуем трубы
+            pipes.forEach(pipe => {
+                // Верхняя труба
+                ctx.fillStyle = pipe.color;
+                ctx.fillRect(pipe.x, 0, pipeWidth, pipe.topHeight);
+                
+                // Нижняя труба
+                ctx.fillRect(pipe.x, pipe.bottomY, pipeWidth, canvas.height - pipe.bottomY);
+                
+                // Шляпки
+                ctx.fillStyle = '#27ae60';
+                ctx.fillRect(pipe.x - 5, pipe.topHeight - 20, pipeWidth + 10, 20);
+                ctx.fillRect(pipe.x - 5, pipe.bottomY, pipeWidth + 10, 20);
+            });
+            
+            // 4. Рисуем Эмиля
+            ctx.save();
+            
+            // Рисуем изображение Эмиля или запасной круг
+            if (emilImage.complete) {
+                ctx.drawImage(emilImage, emile.x, emile.y, emile.size, emile.size);
+            } else {
+                // Запасной вариант
+                ctx.fillStyle = emile.color;
+                ctx.beginPath();
+                ctx.arc(
+                    emile.x + emile.size/2, 
+                    emile.y + emile.size/2, 
+                    emile.size/2, 
+                    0, 
+                    Math.PI * 2
+                );
+                ctx.fill();
+                
+                // Глаза
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(emile.x + emile.size/3, emile.y + emile.size/3, 5, 0, Math.PI * 2);
+                ctx.arc(emile.x + emile.size*2/3, emile.y + emile.size/3, 5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Улыбка
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(
+                    emile.x + emile.size/2, 
+                    emile.y + emile.size*2/3, 
+                    emile.size/4, 
+                    0.2, 
+                    Math.PI - 0.2
+                );
+                ctx.stroke();
+            }
+            
+            // Крылья (просто линии)
+            ctx.strokeStyle = '#ff9900';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(emile.x, emile.y + emile.size/2);
+            ctx.lineTo(emile.x - 10, emile.y + emile.size/2);
+            ctx.moveTo(emile.x + emile.size, emile.y + emile.size/2);
+            ctx.lineTo(emile.x + emile.size + 10, emile.y + emile.size/2);
+            ctx.stroke();
+            
+            ctx.restore();
+            
+            // 5. Рисуем счет
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 40px Arial';
+            ctx.textAlign = 'center';
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 3;
+            ctx.strokeText(score, canvas.width/2, 50);
+            ctx.fillText(score, canvas.width/2, 50);
+        }
+        
+        // Игровой цикл
+        function gameLoop() {
+            update();
+            draw();
+            if (gameRunning) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+        
+        // Начинаем игру
+        function startGame() {
+            // Сброс переменных
+            gameRunning = true;
+            score = 0;
+            scoreElement.textContent = '0';
+            pipes = [];
+            
+            // Сброс Эмиля
+            emile.y = canvas.height / 2;
+            emile.velocity = 0;
+            
+            // Создаем первую трубу
+            createPipe();
+            
+            // Прячем сообщение
+            messageDiv.style.display = 'none';
+            
+            // Запускаем игровой цикл
+            gameLoop();
+        }
+        
+        // Конец игры
+        function gameOver() {
+            gameRunning = false;
+            
+            // Показываем сообщение
+            messageDiv.style.display = 'block';
+            messageDiv.innerHTML = `
+                <h3>🎮 ИГРА ОКОНЧЕНА</h3>
+                <p>Твой счёт: <strong style="color:#ff3366">${score}</strong></p>
+                <p>Рекорд: <strong style="color:#2ecc71">${bestScore}</strong></p>
+                <button id="playAgain" class="simple-start-btn">ИГРАТЬ СНОВА</button>
+            `;
+            
+            // Добавляем обработчик для кнопки "Играть снова"
+            setTimeout(() => {
+                document.getElementById('playAgain').addEventListener('click', startGame);
+            }, 100);
+        }
+        
+        // Управление
+        // 1. Тап по экрану игры
+        canvas.addEventListener('click', jump);
+        canvas.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            jump();
+        });
+        
+        // 2. Тап по специальной области
+        tapArea.addEventListener('click', jump);
+        tapArea.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            jump();
+        });
+        
+        // 3. Клавиша пробел
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                jump();
+            }
+        });
+        
+        // Кнопка старта
+        startButton.addEventListener('click', startGame);
+        
+        // Кнопка сброса рекорда
+        resetButton.addEventListener('click', function() {
+            if (confirm('Сбросить рекорд?')) {
+                bestScore = 0;
+                bestElement.textContent = '0';
+                localStorage.removeItem('simpleFlappyBest');
+            }
+        });
+        
+        // Адаптация canvas при изменении размера окна
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Если игра не запущена, перерисовываем начальный экран
+            if (!gameRunning) {
+                draw();
+            }
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Начальная отрисовка
+        draw();
+        
+        // Подсказка для управления
+        let hintShown = false;
+        canvas.addEventListener('click', function() {
+            if (!hintShown) {
+                hintShown = true;
+                const hint = document.createElement('div');
+                hint.style.position = 'fixed';
+                hint.style.top = '50%';
+                hint.style.left = '50%';
+                hint.style.transform = 'translate(-50%, -50%)';
+                hint.style.background = 'rgba(0,0,0,0.8)';
+                hint.style.color = 'white';
+                hint.style.padding = '15px';
+                hint.style.borderRadius = '10px';
+                hint.style.zIndex = '1000';
+                hint.textContent = '👍 Отлично! Продолжай в том же духе!';
+                document.body.appendChild(hint);
+                
+                setTimeout(() => {
+                    hint.remove();
+                }, 1500);
+            }
+        });
+        
+        // Простой счетчик кликов для подсказки
+        let clickCount = 0;
+        function showPositiveMessage() {
+            clickCount++;
+            if (clickCount % 5 === 0 && gameRunning) {
+                const messages = [
+                    '🎯 Отлично!',
+                    '🔥 Прекрасно!',
+                    '⭐ Супер!',
+                    '💪 Так держать!',
+                    '🚀 Лети, Эмиль!'
+                ];
+                const message = messages[Math.floor(Math.random() * messages.length)];
+                
+                const msg = document.createElement('div');
+                msg.style.position = 'fixed';
+                msg.style.top = '20px';
+                msg.style.left = '50%';
+                msg.style.transform = 'translateX(-50%)';
+                msg.style.background = 'rgba(46, 204, 113, 0.9)';
+                msg.style.color = 'white';
+                msg.style.padding = '10px 20px';
+                msg.style.borderRadius = '20px';
+                msg.style.zIndex = '1000';
+                msg.style.fontWeight = 'bold';
+                msg.textContent = message;
+                document.body.appendChild(msg);
+                
+                setTimeout(() => {
+                    msg.remove();
+                }, 1000);
+            }
+        }
+        
+        // Добавляем счетчик кликов ко всем элементам управления
+        canvas.addEventListener('click', showPositiveMessage);
+        tapArea.addEventListener('click', showPositiveMessage);
+        
+        // Автозапуск через 2 секунды (если пользователь ничего не делает)
+        setTimeout(() => {
+            if (!gameRunning) {
+                startGame();
+            }
+        }, 2000);
+    </script>
+{% endblock %}

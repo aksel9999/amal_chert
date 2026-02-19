@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+
+{% block title %}Амал Чорт - Страница 2{% endblock %}
+
+{% block content %}
+    <h1>🚀 Амал чорт 🚀</h1>
+    <p>Это страница номер 2 - Зона крутых эффектов!</p>
+    
+    <div class="parallax-section">
+        <div class="parallax-layer layer-1">
+            <img src="{{ url_for('static', filename='ley.jpg') }}" alt="Эмиль" class="parallax-image">
+        </div>
+        <div class="parallax-text">
+            <h2>Эмиль - Легенда в 3D 🌟</h2>
+        </div>
+    </div>
+    
+    <div class="matrix-section">
+        <canvas id="matrixCanvas"></canvas>
+        <div class="matrix-overlay">
+            <h2>Эмиль в матрице</h2>
+            <p>амал чорт кстати 😎</p>
+        </div>
+    </div>
+    
+    <div class="cards-section">
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="{{ url_for('static', filename='ley.jpg') }}" alt="Эмиль">
+                    <h3>Нажми меня</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h2>🔥</h2>
+                    <p>Легендарный</p>
+                    <p>Эмиль</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="{{ url_for('static', filename='ley.jpg') }}" alt="Эмиль">
+                    <h3>И меня тоже</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h2>⚡</h2>
+                    <p>Непобедимый</p>
+                    <p>Чувак</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="{{ url_for('static', filename='ley.jpg') }}" alt="Эмиль">
+                    <h3>Меня не забудь</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h2>👑</h2>
+                    <p>Эмиль</p>
+                    <p>Топ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="typing-section">
+        <h2 id="typingText"></h2>
+    </div>
+    
+    <div class="wave-section">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+            <defs>
+                <path id="wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="wave-parallax">
+                <use href="#wave" x="48" y="0" fill="rgba(102,126,234,0.7)" />
+                <use href="#wave" x="48" y="3" fill="rgba(118,75,162,0.5)" />
+                <use href="#wave" x="48" y="5" fill="rgba(102,126,234,0.3)" />
+                <use href="#wave" x="48" y="7" fill="#667eea" />
+            </g>
+        </svg>
+    </div>
+
+    <style>
+        .parallax-section {
+            position: relative;
+            height: 500px;
+            margin: 40px 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .parallax-image {
+            width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s ease-out;
+        }
+        
+        .parallax-text {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2em;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        
+        .matrix-section {
+            position: relative;
+            height: 400px;
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: black;
+        }
+        
+        #matrixCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .matrix-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ff00;
+            text-align: center;
+            z-index: 10;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px #00ff00;
+        }
+        
+        .matrix-overlay h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: glitch 1s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        .cards-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 400px;
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flip-card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flip-card-front img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .flip-card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+        }
+        
+        .flip-card-back h2 {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .typing-section {
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        #typingText {
+            font-size: 2.5em;
+            color: white;
+            min-height: 80px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        #typingText::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .wave-section {
+            position: relative;
+            margin: 40px 0;
+            height: 150px;
+        }
+        
+        .waves {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .wave-parallax use {
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        
+        .wave-parallax use:nth-child(1) {
+            animation-delay: -2s;
+            animation-duration: 7s;
+        }
+        
+        .wave-parallax use:nth-child(2) {
+            animation-delay: -3s;
+            animation-duration: 10s;
+        }
+        
+        .wave-parallax use:nth-child(3) {
+            animation-delay: -4s;
+            animation-duration: 13s;
+        }
+        
+        .wave-parallax use:nth-child(4) {
+            animation-delay: -5s;
+            animation-duration: 20s;
+        }
+        
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px,0,0); }
+            100% { transform: translate3d(85px,0,0); }
+        }
+    </style>
+
+    <script>
+        // Parallax эффект
+        const parallaxSection = document.querySelector('.parallax-section');
+        const parallaxImage = document.querySelector('.parallax-image');
+        
+        parallaxSection.addEventListener('mousemove', (e) => {
+            const rect = parallaxSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            
+            parallaxImage.style.transform = `
+                translateX(${x * 50}px)
+                translateY(${y * 50}px)
+                rotateY(${x * 20}deg)
+                rotateX(${-y * 20}deg)
+                scale(1.1)
+            `;
+        });
+        
+        parallaxSection.addEventListener('mouseleave', () => {
+            parallaxImage.style.transform = 'none';
+        });
+        
+        // Matrix эффект
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        const matrix = 'АМАЛЧОРТLEGEND0123456789';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrix[Math.floor(Math.random() * matrix.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // Печатающийся текст
+        const typingText = document.getElementById('typingText');
+        const texts = [
+            'Амал - легенда нашего времени',
+            'Эмиль - тоже легенда!',
+            'Чорт на максималках 🔥',
+            'By shad0w для амаля',
+            'Эмиль топчик!',
+            'амал чорт кстати 😎'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeText() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeText, typeSpeed);
+        }
+        
+        typeText();
+        
+        // Случайные эффекты при скролле
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const cards = document.querySelectorAll('.flip-card');
+            
+            cards.forEach((card, index) => {
+                const speed = 0.5 + index * 0.1;
+                card.style.transform = `translateY(${scrolled * speed * 0.1}px) rotate(${scrolled * 0.01}deg)`;
+            });
+        });
+    </script>
+{% endblock %}
